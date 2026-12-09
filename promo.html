@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Спеціальна пропозиція — Geek Point</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a href="index.html" class="brand-box" aria-label="Geek Point — на головну">
+                <img src="media/logo.svg" width="48" alt="Логотип Geek Point">
+                <span>GEEK POINT · АКЦІЯ</span>
+            </a>
+
+            <nav aria-label="Навігація акції">
+                <ul class="nav-links">
+                    <li><a href="index.html">← На головну</a></li>
+                    <li><a href="index.html#catalog">Каталог</a></li>
+                    <li><a href="#order">Замовити</a></li>
+                    <li><a href="#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#order" class="cta secondary">Оформити зі знижкою</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 24px;">
+        <section class="hero-banner">
+            <div class="hero-grid" style="align-items: center;">
+                <div>
+                    <span class="badge">Хіт продажу · -26%</span>
+                    <h1>Колекційна аніме-фігурка преміум-класу</h1>
+                    <p>Ліцензійний товар із високим деталюванням для колекціонерів у Василькові та по Україні.</p>
+                    <div class="price-row">
+                        <span class="price-now" style="color: #fff; font-size: 1.8rem;">700 грн</span>
+                        <span class="price-old" style="color: #ffd6e0;">950 грн</span>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <a href="#order" class="cta secondary">Замовити зі знижкою →</a>
+                        <a href="index.html" class="cta light-outline">Усі товари</a>
+                    </div>
+                </div>
+                <div>
+                    <div class="card">
+                        <img src="media/Anime_figure.jpg" alt="Акційна фігурка Geek Point" style="margin-bottom: 0;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Чому обирають Geek Point</h2>
+            <div class="cards">
+                <article class="card">
+                    <h3>100% Оригінал</h3>
+                    <p>Ліцензійні товари та акуратна упаковка.</p>
+                </article>
+                <article class="card">
+                    <h3>Зручний самовивіз</h3>
+                    <p>Відправка по Україні або самовивіз у Василькові.</p>
+                </article>
+                <article class="card">
+                    <h3>Спільнота фанатів</h3>
+                    <p>Підбір товарів та новинки для гік-спільноти.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="order" style="max-width: 640px; margin-inline: auto;">
+            <form action="#" method="get">
+                <h2>Замовити за акційною ціною (700 грн)</h2>
+                <p><em>Навчальна демонстрація: реальні персональні дані не вводити.</em></p>
+
+                <label for="name">Ваше ім'я</label>
+                <input type="text" id="name" name="name" placeholder="Ваше ім'я" required>
+
+                <label for="phone">Контакт / телефон</label>
+                <input type="text" id="phone" name="phone" placeholder="+38 (068) 000-00-00" required>
+
+                <button type="submit" class="cta primary" style="width: 100%; margin-top: 14px;" onclick="alert('Демо-замовлення прийнято.'); return false;">Підтвердити замовлення</button>
+            </form>
+        </section>
+
+        <section id="contacts" class="card" style="max-width: 640px; margin-inline: auto;">
+            <h2>Контакти</h2>
+            <p>Локація: м. Васильків · Проєкт: Geek Point</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Geek Point · м. Васильків</p>
+    </footer>
+</body>
+</html>

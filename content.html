@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Головний контент — Geek Point</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" style="padding: 30px 0;">
+        <!-- Логотип у контенті з поверненням на головну -->
+        <header style="border-radius: 16px; margin-bottom: 30px;">
+            <a href="index.html" target="_top" aria-label="На головну сторінку">
+                <img src="media/logo.svg" width="120" alt="Логотип бренду Geek Point — на головну">
+            </a>
+            <h2 style="color: white; margin-top: 10px;">Ласкаво просимо до Geek Point!</h2>
+        </header>
+
+        <p style="font-size: 1.1rem; margin-bottom: 30px;">Ми пропонуємо широкий вибір ліцензійних товарів для фанатів аніме, коміксів, настільних ігор та геймінгу у Василькові.</p>
+
+        <!-- 1. Анімований рекламний банер -->
+        <section aria-labelledby="promo" style="margin-bottom: 40px;">
+            <h3 id="promo">Наша актуальна пропозиція</h3>
+            <div style="margin: 15px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(107, 16, 41, 0.08);">
+                <a href="promo.html">
+                    <img src="media/banner.gif" alt="Анімований банер Geek Point: аніме, манга та настільні ігри. Переглянути каталог" style="width: 100%; max-width: 800px; display: block;">
+                </a>
+            </div>
+            <p>Анімація рекламує нашу актуальну пропозицію та асортимент.</p>
+        </section>
+
+        <!-- 2 & 3. Мокапи продукту та бренду -->
+        <section style="margin-bottom: 40px;">
+            <h3>Візуалізація бренду та товарів</h3>
+            <div class="cards" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+                <figure class="card" style="margin: 0;">
+                    <img src="media/mockup.jpg" alt="Концептуальний мокап атрибутики та фірмового стилю Geek Point" loading="lazy" style="border-radius: 8px;">
+                    <figcaption style="margin-top: 10px; font-weight: 500;">Концепт фірмового стилю та мерчу магазину.</figcaption>
+                </figure>
+                <figure class="card" style="margin: 0;">
+                    <img src="media/mockup-2.webp" alt="Приклад вітрини та товарів магазину Geek Point на чистому фоні" loading="lazy" style="border-radius: 8px;">
+                    <figcaption style="margin-top: 10px; font-weight: 500;">Візуалізація товарного асортименту та атмосфери магазину.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Блок карток товарів -->
+        <section style="margin-bottom: 40px;">
+            <h3>Наші популярні категорії</h3>
+            <div class="cards">
+                <article class="card">
+                    <h4>Колекційні фігурки</h4>
+                    <p>Ліцензійні фігурки улюблених персонажів аніме та геймінгу.</p>
+                    <a class="btn" href="promo.html" style="margin-top: 15px;">Переглянути акцію</a>
+                </article>
+                <article class="card">
+                    <h4>Настільні ігри</h4>
+                    <p>Великий вибір захопливих ігор для компаній та стратегів.</p>
+                </article>
+                <article class="card">
+                    <h4>Манга та комікси</h4>
+                    <p>Свіжі випуски та популярні серії українською мовою.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Блок таблиці цін та форми -->
+        <section id="contacts" style="margin-bottom: 40px;">
+            <h3>Прайс-лист та замовлення</h3>
+            <div class="table-wrap">
+                <table>
+                    <caption>Орієнтовна вартість товарів</caption>
+                    <thead>
+                        <tr><th>Категорія</th><th>Ціна від</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Манга / Комікси</td><td>250 грн</td></tr>
+                        <tr><td>Настільні ігри</td><td>600 грн</td></tr>
+                        <tr><td>Колекційні фігурки</td><td>700 грн</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <form action="#" method="get" style="margin-top: 24px;">
+                <p><em>Навчальна демонстраційна форма: заявки не надсилаються.</em></p>
+                <label for="client">Ваше ім'я</label>
+                <input id="client" name="client" required>
+                <label for="request">Ваш запит / товар</label>
+                <textarea id="request" name="request" required rows="3"></textarea>
+                <button class="btn" type="button">Демонстраційна форма</button>
+            </form>
+        </section>
+
+        <!-- 4. YouTube Відеопрезентація (Прев'ю + кнопка Play) -->
+        <section style="margin-bottom: 40px;">
+            <h3>Відеопрезентація магазину</h3>
+            <div style="max-width: 600px; background: #1a1a1a; padding: 16px; border-radius: 16px; box-shadow: 0 8px 24px rgba(107, 16, 41, 0.12); border: 1px solid #470a1b;">
+                <a href="https://www.youtube.com/watch?v=GXJ-Ae68DM8" target="_blank" style="display: block; position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden; text-decoration: none; background: #000;">
+                    <!-- Картинка-прев'ю з YouTube -->
+                    <img src="https://img.youtube.com/vi/GXJ-Ae68DM8/hqdefault.jpg" alt="Прев'ю відеопрезентації" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85; display: block;">
+
+                    <!-- Кнопка Play по центру поверх прев'ю -->
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.25);">
+                        <div style="background: #ff0000; color: white; width: 68px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 4px 20px rgba(255, 0, 0, 0.6);">
+                            ▶
+                        </div>
+                        <span style="color: white; font-weight: bold; margin-top: 10px; font-size: 0.95rem; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Переглянути відеопрезентацію Geek Point</span>
+                    </div>
+                </a>
+                <p style="color: #d1c4c8; font-size: 0.9rem; margin: 12px 0 0 0; text-align: center;">Натисніть, щоб відкрити офіційний огляд на YouTube</p>
+            </div>
+            <p style="margin-top: 10px;">Відео демонструє асортимент та атмосферу нашого простору.</p>
+        </section>
+
+        <!-- 5. Авторська пісня SUNO -->
+        <section style="margin-bottom: 40px;">
+            <h3>Фірмова пісня бренду Geek Point</h3>
+            <audio controls preload="none" style="width: 100%; max-width: 400px; margin-top: 10px;">
+                <source src="media/song.mp3" type="audio/mpeg">
+                Ваш браузер не підтримує аудіопрогравач.
+            </audio>
+            <p style="margin-top: 8px;">Авторський текст та гімн магазину, створений за допомогою сервісу SUNO.</p>
+        </section>
+
+        <!-- 6. 3D-модель Sketchfab -->
+        <section style="margin-bottom: 20px;">
+            <h3>3D-огляд простору магазину</h3>
+            <div class="sketchfab-embed-wrapper" style="max-width: 640px; background: white; padding: 12px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(107, 16, 41, 0.06);">
+                <div style="position: relative; aspect-ratio: 4/3; width: 100%; overflow: hidden; border-radius: 10px;">
+                    <iframe width="100%" height="100%" title="Game/Tech Store" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/c235fdaabedd4699b955f15cee3da2b6/embed" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+                    </iframe>
+                </div>
+                <p style="font-size: 13px; font-weight: normal; margin: 10px 0 0 0; color: #4A4A4A; text-align: center;">
+                    <a href="https://sketchfab.com/3d-models/gametech-store-c235fdaabedd4699b955f15cee3da2b6" target="_blank" rel="nofollow" style="font-weight: bold; color: var(--brand);">Game/Tech Store</a> by <a href="https://sketchfab.com/K3DDesign" target="_blank" rel="nofollow" style="font-weight: bold; color: var(--brand);">k3ddesign</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow" style="font-weight: bold; color: var(--brand);">Sketchfab</a>
+                </p>
+            </div>
+            <p style="margin-top: 10px;">Керуйте оглядом 3D-моделі за допомогою миші або дотику.</p>
+        </section>
+    </div>
+</body>
+</html>

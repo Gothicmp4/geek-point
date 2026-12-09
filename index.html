@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Geek Point — Магазин гік-культури у Василькові</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a href="index.html" class="brand-box" aria-label="Geek Point — на головну">
+                <img src="media/logo.svg" width="48" alt="Логотип Geek Point">
+                <span>GEEK POINT · ВАСИЛЬКІВ</span>
+            </a>
+
+            <nav aria-label="Головна навігація">
+                <ul class="nav-links">
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="promo.html">Акція</a></li>
+                    <li><a href="game.html">Міні-гра</a></li>
+                    <li><a href="#media">Медіа</a></li>
+                    <li><a href="#contacts">Контакти</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="promo.html" class="cta secondary">Спецпропозиція →</a>
+                <a href="#contacts" class="cta light-outline">Замовити</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero-banner">
+            <div class="hero-grid" style="align-items: center;">
+                <div>
+                    <span class="badge">Магазин гік-культури · м. Васильків</span>
+                    <h1>Аніме, манґа, настільні ігри та мерч</h1>
+                    <p>Ліцензійні товари для фанатів гік-культури з доставкою по Україні та самовивозом у Василькові.</p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px;">
+                        <a href="promo.html" class="cta secondary">Фігурка зі знижкою (700 грн) →</a>
+                        <a href="#catalog" class="cta light-outline">До каталогу</a>
+                        <a href="game.html" class="cta light-outline">Грати в міні-гру</a>
+                    </div>
+                </div>
+                <div>
+                    <a href="promo.html">
+                        <img src="media/banner.gif" alt="Анімований банер Geek Point">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog">
+            <h2>Популярні категорії та товари</h2>
+            <div class="cards">
+                <article class="product-card">
+                    <div>
+                        <img src="media/Anime_figure.jpg" alt="Колекційна аніме-фігурка">
+                        <span class="badge">Акція -26%</span>
+                        <h3>Колекційна аніме-фігурка</h3>
+                        <p>Деталізована фігурка для колекції або подарунка.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price-now">700 грн</span>
+                            <span class="price-old">950 грн</span>
+                        </div>
+                        <a href="promo.html" class="cta primary" style="width: 100%;">Переглянути акцію →</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div>
+                        <img src="media/mockup-2.webp" alt="Настільні ігри та мерч">
+                        <h3>Настільні ігри та мерч</h3>
+                        <p>Ігри для компанії та брендована атрибутика Geek Point.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price-now">від 600 грн</span>
+                        </div>
+                        <a href="#contacts" class="cta secondary" style="width: 100%;">Уточнити наявність</a>
+                    </div>
+                </article>
+
+                <article class="product-card">
+                    <div>
+                        <img src="media/manga_ta_comix.jfif" alt="Манґа та комікси">
+                        <h3>Манґа та комікси</h3>
+                        <p>Популярні серії та випуски для любителів коміксів.</p>
+                    </div>
+                    <div>
+                        <div class="price-row">
+                            <span class="price-now">від 250 грн</span>
+                        </div>
+                        <a href="#contacts" class="cta secondary" style="width: 100%;">Залишити запит</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacts">
+            <h2>Ціни та форма запиту</h2>
+            <div class="hero-grid">
+                <div class="table-wrap">
+                    <table>
+                        <caption>Орієнтовні ціни</caption>
+                        <thead>
+                            <tr>
+                                <th>Категорія</th>
+                                <th>Ціна від</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Манґа / Комікси</td>
+                                <td>250 грн</td>
+                            </tr>
+                            <tr>
+                                <td>Настільні ігри</td>
+                                <td>600 грн</td>
+                            </tr>
+                            <tr>
+                                <td>Колекційні фігурки</td>
+                                <td>700 грн</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <form action="#" method="get">
+                    <h3>Швидкий запит (демо)</h3>
+                    <p><em>Навчальна форма: реальні дані не надсилаються.</em></p>
+
+                    <label for="client">Ваше ім'я</label>
+                    <input id="client" name="client" type="text" placeholder="Ваше ім'я" required>
+
+                    <label for="request">Товар або запитання</label>
+                    <textarea id="request" name="request" rows="3" placeholder="Наприклад: фігурка або настільна гра" required></textarea>
+
+                    <button type="submit" class="cta primary" style="width: 100%; margin-top: 14px;" onclick="alert('Демо-запит прийнято.'); return false;">Надіслати запит</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="media">
+            <h2>Відеопрезентація та пісня</h2>
+            <div class="cards media-grid">
+                <article class="card">
+                    <h3>Відеопрезентація</h3>
+                    <a href="https://www.youtube.com/watch?v=GXJ-Ae68DM8" target="_blank" rel="noopener noreferrer" class="video-thumb">
+                        <img src="https://img.youtube.com/vi/GXJ-Ae68DM8/hqdefault.jpg" alt="Прев'ю відео">
+                        <span class="play-overlay">
+                            <span class="play-btn">▶</span>
+                            <span class="play-label">Відкрити на YouTube</span>
+                        </span>
+                    </a>
+                </article>
+
+                <article class="card">
+                    <h3>Пісня Geek Point (SUNO)</h3>
+                    <p>Фірмовий трек магазину Geek Point:</p>
+                    <audio controls preload="none" style="width: 100%; margin-top: 10px;">
+                        <source src="media/song.mp3" type="audio/mpeg">
+                    </audio>
+                </article>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h3>3D-огляд простору</h3>
+                <div style="position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border-radius: 12px;">
+                    <iframe title="Game/Tech Store"
+                            src="https://sketchfab.com/models/c235fdaabedd4699b955f15cee3da2b6/embed"
+                            allow="autoplay; fullscreen; xr-spatial-tracking"
+                            style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Geek Point · м. Васильків</p>
+    </footer>
+</body>
+</html>

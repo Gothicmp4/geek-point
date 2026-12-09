@@ -1,0 +1,759 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geek Point Defense — Міні-гра</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background-color: #fdf6f8;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 16px;
+            color: #2b0610;
+        }
+
+        .game-wrapper {
+            max-width: 1120px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 10px 30px rgba(107, 16, 41, 0.12);
+            border: 2px solid #f0d8df;
+        }
+
+            .game-wrapper:fullscreen {
+                max-width: 100%;
+                width: 100vw;
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                box-sizing: border-box;
+                overflow-y: auto;
+            }
+
+        .game-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: #6b1029;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+            .game-header h1 {
+                margin: 0;
+                font-size: 1.35rem;
+                color: #fff;
+            }
+
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .coin-badge {
+            background: #ff4d6d;
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(255, 77, 109, 0.4);
+        }
+
+        .timer-badge {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 6px 12px;
+            border-radius: 20px;
+            color: #ffd166;
+        }
+
+        .fs-btn {
+            background: #ff4d6d;
+            color: #fff;
+            border: none;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+            .fs-btn:hover {
+                background: #ff2e55;
+            }
+
+        .deck {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .unit-card {
+            background: #fff5f7;
+            border: 2px solid #e0bfc8;
+            border-radius: 12px;
+            padding: 7px 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 114px;
+            user-select: none;
+        }
+
+            .unit-card:hover:not(.disabled) {
+                border-color: #ff4d6d;
+                transform: translateY(-2px);
+            }
+
+            .unit-card.selected {
+                border-color: #ff4d6d;
+                background: #ffe3e9;
+                box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.25);
+            }
+
+            .unit-card.disabled {
+                opacity: 0.45;
+                cursor: not-allowed;
+            }
+
+        .unit-icon {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            margin-bottom: 3px;
+            display: block;
+        }
+
+        .unit-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #6b1029;
+        }
+
+        .unit-cost {
+            font-size: 0.8rem;
+            color: #d90429;
+            font-weight: bold;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 3px solid #6b1029;
+            background: #2b5927;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            max-height: 72vh;
+            object-fit: contain;
+            cursor: crosshair;
+        }
+
+        .overlay-modal {
+            display: none;
+            position: absolute;
+            inset: 0;
+            background: rgba(35, 6, 14, 0.9);
+            color: white;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+            .overlay-modal.active {
+                display: flex;
+            }
+
+            .overlay-modal h2 {
+                font-size: 2rem;
+                color: #ff4d6d;
+                margin-bottom: 10px;
+            }
+
+        .promo-box {
+            background: #6b1029;
+            border: 2px dashed #ff4d6d;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 15px 0;
+            color: #ffd166;
+        }
+
+        .legend {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #555;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-wrapper" id="gameWrapper">
+        <div class="game-header">
+            <div>
+                <h1>Geek Point Defense</h1>
+                <small style="color: #f0d8df;">Рівень 1 • Протримайся 3 хвилини та захисти магазин!</small>
+            </div>
+            <div class="stats-bar">
+                <span class="coin-badge">Гік-коїни: <span id="coinsDisplay">150</span></span>
+                <span class="timer-badge">Час: <span id="timerDisplay">03:00</span></span>
+                <button type="button" class="fs-btn" id="fullscreenBtn">На весь екран (F11)</button>
+                <a href="content.html" class="btn" style="padding: 6px 14px; font-size: 0.85rem; background: #ff4d6d;">На сайт</a>
+            </div>
+        </div>
+
+        <div class="deck" id="deck">
+            <div class="unit-card selected" data-type="scrooge" data-cost="50">
+                <img src="media/scrooge.png" alt="Скрудж" class="unit-icon">
+                <span class="unit-name">Скрудж</span>
+                <span class="unit-cost">50 • Генератор</span>
+            </div>
+            <div class="unit-card" data-type="kizaru" data-cost="100">
+                <img src="media/kizaru.png" alt="Кізару" class="unit-icon">
+                <span class="unit-name">Кізару</span>
+                <span class="unit-cost">100 • Стрілець</span>
+            </div>
+            <div class="unit-card" data-type="groot" data-cost="50">
+                <img src="media/groot.png" alt="Грут" class="unit-icon">
+                <span class="unit-name">Грут</span>
+                <span class="unit-cost">50 • Танк</span>
+            </div>
+            <div class="unit-card" data-type="creeper" data-cost="25">
+                <img src="media/creeper.png" alt="Кріпер" class="unit-icon">
+                <span class="unit-name">Кріпер</span>
+                <span class="unit-cost">25 • Міна-вибух</span>
+            </div>
+            <div class="unit-card" data-type="shovel" data-cost="0" style="margin-left: auto; border-color: #888;">
+                <span class="unit-icon" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:bold;">X</span>
+                <span class="unit-name">Прибрати</span>
+                <span class="unit-cost" style="color: #555;">Очистити клітинку</span>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="gameCanvas" width="900" height="500"></canvas>
+
+            <div class="overlay-modal" id="endModal">
+                <h2 id="modalTitle">Перемога!</h2>
+                <p id="modalDesc" style="max-width: 500px; font-size: 1.05rem;"></p>
+                <div class="promo-box" id="promoCodeBox" style="display: none;">GEEKPOINT2026</div>
+                <button class="btn" onclick="restartGame()" style="margin-top: 10px; font-size: 1rem;">Зіграти ще раз</button>
+            </div>
+        </div>
+
+        <div class="legend">
+            <span><b>Керування:</b> Клікай по монетах Geek Point або по клітинках поля для висадки героїв.</span>
+            <span><b>Вороги:</b> Пірат -&gt; Пудж -&gt; Меха-робот</span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            var canvas = document.getElementById('gameCanvas');
+            var ctx = canvas.getContext('2d');
+            var wrapper = document.getElementById('gameWrapper');
+            var fsBtn = document.getElementById('fullscreenBtn');
+
+            fsBtn.addEventListener('click', function () {
+                if (!document.fullscreenElement) {
+                    if (wrapper.requestFullscreen) {
+                        wrapper.requestFullscreen();
+                    }
+                } else if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            });
+
+            var ROWS = 5;
+            var COLS = 9;
+            var CELL_W = 100;
+            var CELL_H = 100;
+
+            var LEVEL_DURATION_FRAMES = 180 * 60;
+            var TOTAL_ENEMIES_IN_LEVEL = 14;
+            var SPAWN_WINDOW_FRAMES = 160 * 60;
+
+            var spritePaths = {
+                bg: 'media/Background.png',
+                coin: 'media/coin3.png',
+                scrooge: 'media/scrooge.png',
+                kizaru: 'media/kizaru.png',
+                groot: 'media/groot.png',
+                creeperSmall: 'media/creeper-small.png',
+                creeper: 'media/creeper.png',
+                explosion: 'media/explosion.png',
+                pirate: 'media/pirate.png',
+                pudge: 'media/pudge.png',
+                mecha: 'media/mecha.png'
+            };
+
+            var sprites = {};
+            Object.keys(spritePaths).forEach(function (key) {
+                var img = new Image();
+                img.loaded = false;
+                img.onload = function () { img.loaded = true; };
+                img.src = spritePaths[key];
+                sprites[key] = img;
+            });
+
+            function drawSprite(key, x, y, w, h, fallbackColor) {
+                var img = sprites[key];
+                if (img && img.loaded && img.naturalWidth > 0) {
+                    ctx.drawImage(img, x, y, w, h);
+                } else {
+                    ctx.fillStyle = fallbackColor || '#ff4d6d';
+                    ctx.fillRect(x, y, w, h);
+                }
+            }
+
+            var coins = 150;
+            var selectedUnit = 'scrooge';
+            var gameOver = false;
+            var frame = 0;
+            var enemiesSpawned = 0;
+            var nextSpawnFrame = 300;
+
+            var enemySchedule = [
+                'pirate', 'pirate', 'pirate', 'pudge',
+                'pirate', 'pudge', 'pirate', 'mecha',
+                'pudge', 'pirate', 'pudge', 'mecha',
+                'pudge', 'mecha'
+            ];
+
+            var defenders = [];
+            var enemies = [];
+            var projectiles = [];
+            var floatingCoins = [];
+            var explosions = [];
+
+            var unitCosts = {
+                scrooge: 50,
+                kizaru: 100,
+                groot: 50,
+                creeper: 25,
+                shovel: 0
+            };
+
+            document.querySelectorAll('.unit-card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    if (card.classList.contains('disabled')) return;
+                    document.querySelectorAll('.unit-card').forEach(function (c) {
+                        c.classList.remove('selected');
+                    });
+                    card.classList.add('selected');
+                    selectedUnit = card.getAttribute('data-type');
+                });
+            });
+
+            function formatTimer(framesLeft) {
+                var totalSec = Math.max(0, Math.ceil(framesLeft / 60));
+                var mins = String(Math.floor(totalSec / 60)).padStart(2, '0');
+                var secs = String(totalSec % 60).padStart(2, '0');
+                return mins + ':' + secs;
+            }
+
+            function updateUI() {
+                document.getElementById('coinsDisplay').textContent = coins;
+                var framesLeft = Math.max(0, LEVEL_DURATION_FRAMES - frame);
+                document.getElementById('timerDisplay').textContent = formatTimer(framesLeft);
+
+                document.querySelectorAll('.unit-card').forEach(function (card) {
+                    var cost = parseInt(card.getAttribute('data-cost'), 10);
+                    if (cost > coins) {
+                        card.classList.add('disabled');
+                    } else {
+                        card.classList.remove('disabled');
+                    }
+                });
+            }
+
+            function createDefender(row, col, type) {
+                var hp = 120;
+                if (type === 'groot') hp = 650;
+                if (type === 'creeper') hp = 100;
+
+                return {
+                    row: row,
+                    col: col,
+                    x: col * CELL_W,
+                    y: row * CELL_H,
+                    type: type,
+                    hp: hp,
+                    maxHp: hp,
+                    timer: 0,
+                    armed: false,
+                    armTime: 240
+                };
+            }
+
+            function createEnemy(row, type) {
+                var hp = 100;
+                var speed = 0.25;
+                var damage = 0.25;
+
+                if (type === 'pudge') {
+                    hp = 260;
+                    speed = 0.18;
+                    damage = 0.4;
+                } else if (type === 'mecha') {
+                    hp = 520;
+                    speed = 0.13;
+                    damage = 0.6;
+                }
+
+                return {
+                    row: row,
+                    x: canvas.width + 20,
+                    y: row * CELL_H,
+                    type: type,
+                    hp: hp,
+                    maxHp: hp,
+                    speed: speed,
+                    damage: damage,
+                    eating: false
+                };
+            }
+
+            function createCoin(x, startY, targetY, value) {
+                return {
+                    x: x,
+                    y: startY,
+                    targetY: targetY,
+                    value: value,
+                    radius: 26,
+                    life: 840
+                };
+            }
+
+            function createBeam(x, y, row) {
+                return {
+                    x: x,
+                    y: y,
+                    row: row,
+                    speed: 5.5,
+                    damage: 25,
+                    done: false
+                };
+            }
+
+            canvas.addEventListener('click', function (e) {
+                if (gameOver) return;
+                var rect = canvas.getBoundingClientRect();
+                var scaleX = canvas.width / rect.width;
+                var scaleY = canvas.height / rect.height;
+                var clickX = (e.clientX - rect.left) * scaleX;
+                var clickY = (e.clientY - rect.top) * scaleY;
+
+                for (var i = floatingCoins.length - 1; i >= 0; i--) {
+                    var c = floatingCoins[i];
+                    var dist = Math.hypot(clickX - c.x, clickY - c.y);
+                    if (dist <= c.radius + 14) {
+                        coins += c.value;
+                        floatingCoins.splice(i, 1);
+                        updateUI();
+                        return;
+                    }
+                }
+
+                var col = Math.floor(clickX / CELL_W);
+                var row = Math.floor(clickY / CELL_H);
+                if (row < 0 || row >= ROWS || col < 0 || col >= COLS) return;
+
+                var existingIdx = -1;
+                for (var k = 0; k < defenders.length; k++) {
+                    if (defenders[k].row === row && defenders[k].col === col) {
+                        existingIdx = k;
+                        break;
+                    }
+                }
+
+                if (selectedUnit === 'shovel') {
+                    if (existingIdx !== -1) defenders.splice(existingIdx, 1);
+                    return;
+                }
+
+                if (existingIdx !== -1) return;
+
+                var cost = unitCosts[selectedUnit];
+                if (coins >= cost) {
+                    coins -= cost;
+                    defenders.push(createDefender(row, col, selectedUnit));
+                    updateUI();
+                }
+            });
+
+            function triggerGameOver(win) {
+                if (gameOver) return;
+                gameOver = true;
+                var modal = document.getElementById('endModal');
+                var title = document.getElementById('modalTitle');
+                var desc = document.getElementById('modalDesc');
+                var promo = document.getElementById('promoCodeBox');
+
+                modal.classList.add('active');
+                if (win) {
+                    title.textContent = 'Рівень 1 пройдено!';
+                    desc.textContent = 'Ти витримав усі 3 хвилини оборони та захистив Geek Point! Промокод на знижку 10%:';
+                    promo.style.display = 'block';
+                } else {
+                    title.textContent = 'Прорив захисту!';
+                    desc.textContent = 'Вороги дісталися до кінця лінії. Спробуй поставити Грута попереду та Кізару позаду!';
+                    promo.style.display = 'none';
+                }
+            }
+
+            window.restartGame = function () {
+                coins = 150;
+                frame = 0;
+                enemiesSpawned = 0;
+                nextSpawnFrame = 300;
+                defenders = [];
+                enemies = [];
+                projectiles = [];
+                floatingCoins = [];
+                explosions = [];
+                gameOver = false;
+                document.getElementById('endModal').classList.remove('active');
+                updateUI();
+                requestAnimationFrame(animate);
+            };
+
+            function drawBackground() {
+                drawSprite('bg', 0, 0, canvas.width, canvas.height, '#2b5927');
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+                ctx.lineWidth = 1;
+                for (var r = 0; r < ROWS; r++) {
+                    for (var c = 0; c < COLS; c++) {
+                        ctx.strokeRect(c * CELL_W, r * CELL_H, CELL_W, CELL_H);
+                    }
+                }
+            }
+
+            function animate() {
+                if (gameOver) return;
+                frame++;
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawBackground();
+
+                if (frame % 660 === 0) {
+                    var randX = 120 + Math.random() * 720;
+                    var randY = 120 + Math.random() * 320;
+                    floatingCoins.push(createCoin(randX, -26, randY, 25));
+                }
+
+                if (
+                    enemiesSpawned < TOTAL_ENEMIES_IN_LEVEL &&
+                    frame >= nextSpawnFrame &&
+                    frame <= SPAWN_WINDOW_FRAMES
+                ) {
+                    var randRow = Math.floor(Math.random() * ROWS);
+                    var type = enemySchedule[enemiesSpawned] || 'pirate';
+                    enemies.push(createEnemy(randRow, type));
+                    enemiesSpawned++;
+                    nextSpawnFrame = frame + Math.floor(SPAWN_WINDOW_FRAMES / TOTAL_ENEMIES_IN_LEVEL);
+                }
+
+                if (frame % 60 === 0) {
+                    updateUI();
+                }
+
+                if (frame >= LEVEL_DURATION_FRAMES && enemies.length === 0) {
+                    updateUI();
+                    triggerGameOver(true);
+                    return;
+                }
+
+                for (var i = 0; i < defenders.length; i++) {
+                    var d = defenders[i];
+                    d.timer++;
+
+                    if (d.type === 'scrooge' && d.timer % 660 === 0) {
+                        floatingCoins.push(createCoin(d.x + 50, d.y + 25, d.y + 56, 25));
+                    }
+
+                    if (d.type === 'kizaru' && d.timer % 120 === 0) {
+                        var hasEnemy = false;
+                        for (var eIdx = 0; eIdx < enemies.length; eIdx++) {
+                            if (enemies[eIdx].row === d.row && enemies[eIdx].x > d.x) {
+                                hasEnemy = true;
+                                break;
+                            }
+                        }
+                        if (hasEnemy) {
+                            projectiles.push(createBeam(d.x + 76, d.y + 50, d.row));
+                        }
+                    }
+
+                    if (d.type === 'creeper' && !d.armed && d.timer >= d.armTime) {
+                        d.armed = true;
+                    }
+
+                    if (d.type === 'scrooge') {
+                        drawSprite('scrooge', d.x + 10, d.y + 8, 80, 80, '#ffd166');
+                    } else if (d.type === 'kizaru') {
+                        drawSprite('kizaru', d.x + 10, d.y + 8, 80, 80, '#ffb703');
+                    } else if (d.type === 'groot') {
+                        drawSprite('groot', d.x + 8, d.y + 8, 84, 84, '#6f4e37');
+                    } else if (d.type === 'creeper') {
+                        if (!d.armed) {
+                            drawSprite('creeperSmall', d.x + 28, d.y + 44, 42, 44, '#2d6a4f');
+                        } else {
+                            var pulse = Math.sin(d.timer * 0.25) * 2;
+                            drawSprite('creeper', d.x + 8 + pulse, d.y + 6, 84, 88, '#52b788');
+                        }
+                    }
+                }
+
+                for (var pIdx = projectiles.length - 1; pIdx >= 0; pIdx--) {
+                    var p = projectiles[pIdx];
+                    p.x += p.speed;
+                    if (p.x > canvas.width + 20) p.done = true;
+
+                    ctx.save();
+                    ctx.shadowColor = '#ffd166';
+                    ctx.shadowBlur = 12;
+                    ctx.fillStyle = '#ffd166';
+                    ctx.fillRect(p.x - 18, p.y - 4, 24, 8);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(p.x + 6, p.y, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    for (var enIdx = 0; enIdx < enemies.length; enIdx++) {
+                        var targetEn = enemies[enIdx];
+                        if (targetEn.row === p.row && p.x + 14 >= targetEn.x + 10 && p.x - 20 <= targetEn.x + 84) {
+                            targetEn.hp -= p.damage;
+                            p.done = true;
+                            break;
+                        }
+                    }
+
+                    if (p.done) projectiles.splice(pIdx, 1);
+                }
+
+                for (var m = enemies.length - 1; m >= 0; m--) {
+                    var en = enemies[m];
+                    en.eating = false;
+
+                    for (var n = defenders.length - 1; n >= 0; n--) {
+                        var def = defenders[n];
+                        if (def.row === en.row && Math.abs((def.x + 50) - (en.x + 45)) < 44) {
+                            if (def.type === 'creeper' && def.armed) {
+                                explosions.push({ x: def.x + 50, y: def.y + 50, timer: 36 });
+                                for (var splash = 0; splash < enemies.length; splash++) {
+                                    if (enemies[splash].row === en.row && Math.abs(enemies[splash].x - def.x) < 120) {
+                                        enemies[splash].hp -= 350;
+                                    }
+                                }
+                                defenders.splice(n, 1);
+                                en.eating = false;
+                                break;
+                            }
+
+                            en.eating = true;
+                            def.hp -= en.damage;
+                            if (def.hp <= 0) {
+                                defenders.splice(n, 1);
+                            }
+                            break;
+                        }
+                    }
+
+                    if (!en.eating) {
+                        en.x -= en.speed;
+                    }
+
+                    if (en.x < -30) {
+                        triggerGameOver(false);
+                        return;
+                    }
+
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+                    ctx.fillRect(en.x + 19, en.y + 4, 56, 6);
+                    ctx.fillStyle = '#ff4d6d';
+                    ctx.fillRect(en.x + 19, en.y + 4, 56 * Math.max(0, en.hp / en.maxHp), 6);
+
+                    if (en.type === 'pirate') {
+                        drawSprite('pirate', en.x + 3, en.y + 8, 94, 90, '#1d3557');
+                    } else if (en.type === 'pudge') {
+                        drawSprite('pudge', en.x + 6, en.y + 10, 86, 86, '#d4a373');
+                    } else {
+                        drawSprite('mecha', en.x + 4, en.y + 8, 90, 90, '#4a4e69');
+                    }
+
+                    if (en.hp <= 0) {
+                        enemies.splice(m, 1);
+                    }
+                }
+
+                for (var exIdx = explosions.length - 1; exIdx >= 0; exIdx--) {
+                    var ex = explosions[exIdx];
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, ex.timer / 36);
+                    var size = 110 + (36 - ex.timer) * 1.5;
+                    drawSprite('explosion', ex.x - size / 2, ex.y - size / 2, size, size, '#ff4d6d');
+                    ctx.restore();
+                    ex.timer--;
+                    if (ex.timer <= 0) explosions.splice(exIdx, 1);
+                }
+
+                for (var cIdx = floatingCoins.length - 1; cIdx >= 0; cIdx--) {
+                    var coinObj = floatingCoins[cIdx];
+                    if (coinObj.y < coinObj.targetY) {
+                        coinObj.y += 0.85;
+                    }
+                    coinObj.life--;
+                    drawSprite('coin', coinObj.x - 26, coinObj.y - 26, 52, 52, '#ffd166');
+                    if (coinObj.life <= 0) floatingCoins.splice(cIdx, 1);
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('load', function () {
+                updateUI();
+                requestAnimationFrame(animate);
+            });
+        })();
+    </script>
+</body>
+</html>
