@@ -5,6 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Geek Point — Магазин гік-культури у Василькові</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .site-header .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: nowrap;
+        }
+
+        .site-header .brand-box {
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+
+        .site-header .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            flex-wrap: nowrap;
+        }
+
+            .site-header .nav-links a {
+                white-space: nowrap;
+                font-size: 0.92rem;
+            }
+
+        .site-header .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            flex-wrap: nowrap;
+        }
+
+            .site-header .header-actions .cta {
+                white-space: nowrap;
+                padding: 8px 12px;
+                font-size: 0.88rem;
+            }
+
+        @media (max-width: 960px) {
+            .site-header .header-row {
+                flex-wrap: wrap;
+            }
+
+            .site-header .nav-links {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+        }
+    </style>
 </head>
 <body>
     <header class="site-header">
@@ -19,6 +73,7 @@
                     <li><a href="#catalog">Каталог</a></li>
                     <li><a href="promo.html">Акція</a></li>
                     <li><a href="game.html">Міні-гра</a></li>
+                    <li><a href="order.html">Замовити</a></li>
                     <li><a href="#media">Медіа</a></li>
                     <li><a href="#contacts">Контакти</a></li>
                 </ul>

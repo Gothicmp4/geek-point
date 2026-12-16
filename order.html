@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Замовлення — Geek Point · Васильків</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .order-hero {
+            background: #6b1029;
+            color: #ffffff;
+            border-radius: 16px;
+            padding: 28px;
+            margin-top: 20px;
+        }
+
+            .order-hero h1 {
+                margin: 8px 0 12px;
+                color: #ffffff;
+            }
+
+            .order-hero p {
+                color: #f8e6ec;
+                max-width: 720px;
+            }
+
+        .section-block {
+            margin-top: 28px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .info-card, .tariff-card, .faq-item, .form-box {
+            background: #ffffff;
+            border: 1px solid #e8cbd3;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 6px 18px rgba(107, 16, 41, 0.06);
+        }
+
+        .tariff-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6b1029;
+            margin: 8px 0;
+        }
+
+        .tariff-list {
+            padding-left: 18px;
+            margin: 10px 0 16px;
+        }
+
+            .tariff-list li {
+                margin-bottom: 6px;
+            }
+
+        .demo-sample {
+            background: #fff5f7;
+            border-left: 4px solid #ff4d6d;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-top: 12px;
+        }
+
+        .form-box label {
+            display: block;
+            font-weight: 600;
+            margin-top: 12px;
+            margin-bottom: 5px;
+            color: #2b0610;
+        }
+
+        .form-box input,
+        .form-box select,
+        .form-box textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #cfa8b3;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+            .form-box input:focus,
+            .form-box select:focus,
+            .form-box textarea:focus,
+            .info-card a:focus,
+            .tariff-card button:focus,
+            header a:focus,
+            header button:focus {
+                outline: 3px solid #ff4d6d;
+                outline-offset: 2px;
+            }
+
+        .status-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #fdf6f8;
+            border: 1px solid #6b1029;
+            color: #2b0610;
+            font-weight: 600;
+            min-height: 24px;
+        }
+
+        .faq-item h3 {
+            margin-top: 0;
+            color: #6b1029;
+            font-size: 1.05rem;
+        }
+
+        .faq-item p {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a href="index.html" class="brand-box" aria-label="Geek Point — на головну">
+                <img src="media/logo.svg" width="48" alt="Логотип Geek Point">
+                <span>GEEK POINT · ВАСИЛЬКІВ</span>
+            </a>
+
+            <nav aria-label="Головна навігація">
+                <ul class="nav-links">
+                    <li><a href="index.html">Головна</a></li>
+                    <li><a href="index.html#catalog">Каталог</a></li>
+                    <li><a href="promo.html">Акція</a></li>
+                    <li><a href="game.html">Міні-гра</a></li>
+                    <li><a href="order.html">Замовити</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <a href="index.html" class="cta light-outline">← На головну</a>
+                <a href="#order-form" class="cta secondary">Оформити заявку</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="order-hero">
+            <span class="badge">Geek Point · Замовлення та набори</span>
+            <h1>Гік-бокси та підбір замовлення у Василькові</h1>
+            <p>
+                Для школярів, студентів і фанатів аніме, манґи та настільних ігор у Василькові.
+                Отримайте готовий тематичний набір або попереднє бронювання товарів із самовивозом у місті чи доставкою по Україні.
+            </p>
+            <div style="margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="#order-form" class="cta secondary">Перейти до форми замовлення</a>
+                <a href="index.html" class="cta light-outline">Повернутися на головну</a>
+            </div>
+        </section>
+
+        <section class="section-block" aria-label="Переваги">
+            <h2>Переваги замовлення</h2>
+            <div class="grid-3">
+                <article class="info-card">
+                    <h3>Самовивіз у Василькові</h3>
+                    <p>Можна оглянути товар наживо та забрати замовлення в місті без зайвого очікування міжміської доставки.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Прозорий склад пакету</h3>
+                    <p>До кожного набору заздалегідь зафіксовано кількість позицій, орієнтовну вартість і строк підготовки.</p>
+                </article>
+                <article class="info-card">
+                    <h3>Підбір під інтереси</h3>
+                    <p>Враховуємо улюблені тайтли (аніме, манґа, настільні ігри) та бюджет без нав'язаних зайвих позицій.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block" aria-label="Тарифи">
+            <h2>Оберіть варіант замовлення</h2>
+            <div class="grid-2">
+                <article class="tariff-card">
+                    <h3>Старт (Міні-бокс)</h3>
+                    <div class="tariff-price">700 грн</div>
+                    <p>Базовий тематичний набір або акційна фігурка з підбором мерчу для знайомства з магазином.</p>
+                    <ul class="tariff-list">
+                        <li>До 3 позицій у наборі (фігурка / манґа / значки та стікери)</li>
+                        <li>Строк підготовки: до 2 робочих днів</li>
+                        <li>Самовивіз у Василькові або відправка по Україні</li>
+                    </ul>
+                    <button type="button" class="cta primary select-tariff-btn" data-tariff="Старт (700 грн)">Обрати «Старт»</button>
+                </article>
+
+                <article class="tariff-card">
+                    <h3>Плюс (Колекційний бокс)</h3>
+                    <div class="tariff-price">1 200 грн</div>
+                    <p>Розширений подарунковий або колекційний набір із настільною грою чи кількома позиціями мерчу.</p>
+                    <ul class="tariff-list">
+                        <li>До 6 позицій (настільна гра, фігурка/манґа, тематичний мерч)</li>
+                        <li>Строк підготовки: до 3 робочих днів</li>
+                        <li>Пріоритетне бронювання позицій і подарункове пакування</li>
+                    </ul>
+                    <button type="button" class="cta secondary select-tariff-btn" data-tariff="Плюс (1 200 грн)">Обрати «Плюс»</button>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-block" aria-label="Доказ довіри">
+            <h2>Демонстраційний приклад наповнення</h2>
+            <div class="info-card">
+                <p><strong>Навчальний макет / демонстраційний приклад:</strong> підбірка сформована для демонстрації сценарію замовлення на сайті проєкту Geek Point.</p>
+                <div class="demo-sample">
+                    <strong>Приклад «Старт» (700 грн):</strong> колекційна фігурка або випуск манґи + стікерпак + значок.
+                    <br>
+                    <strong>Приклад «Плюс» (1 200 грн):</strong> настільна гра для компанії або велика фігурка + манґа та брендована атрибутика.
+                </div>
+            </div>
+        </section>
+
+        <section class="section-block" aria-label="Часті запитання">
+            <h2>Часті запитання (FAQ)</h2>
+            <div class="grid-3">
+                <article class="faq-item">
+                    <h3>Що потрібно вказати при замовленні?</h3>
+                    <p>Оберіть пакет, вкажіть контактну електронну пошту та коротко напишіть побажання щодо тайтлів чи подарунка.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Скільки часу триває підготовка?</h3>
+                    <p>Зазвичай підготовка займає до 2–3 робочих днів залежно від обраного пакета та наявності позицій.</p>
+                </article>
+                <article class="faq-item">
+                    <h3>Чи можна змінити склад перед видачею?</h3>
+                    <p>Так, після заповнення заявки на етапі узгодження можна скоригувати позиції до моменту відправлення або видачі.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="order-form" class="section-block" aria-label="Форма замовлення">
+            <h2>Форма замовлення</h2>
+            <div class="form-box">
+                <p><em>Навчальний режим: перевірка виконується локально в браузері, реальні дані та оплати не надсилаються.</em></p>
+                <form id="geekOrderForm" novalidate>
+                    <label for="tariffSelect">Тариф</label>
+                    <select id="tariffSelect" name="tariff" required>
+                        <option value="">Оберіть тариф</option>
+                        <option value="Старт (700 грн)">Старт — 700 грн</option>
+                        <option value="Плюс (1 200 грн)">Плюс — 1 200 грн</option>
+                    </select>
+
+                    <label for="clientEmail">Електронна пошта</label>
+                    <input id="clientEmail" name="email" type="email" placeholder="name@example.com" required>
+
+                    <label for="clientNote">Побажання до замовлення (необов'язково)</label>
+                    <textarea id="clientNote" name="note" rows="3" placeholder="Наприклад: аніме-фігурка або настільна гра, самовивіз у Василькові"></textarea>
+
+                    <button type="submit" class="cta primary" style="margin-top: 16px;">Надіслати заявку (демо)</button>
+                </form>
+
+                <div id="orderStatus" class="status-box" role="status" aria-live="polite">
+                    Оберіть тариф і введіть коректну електронну пошту для перевірки форми.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Geek Point · м. Васильків · <a href="index.html">На головну</a></p>
+    </footer>
+
+    <script>
+        (function () {
+            var tariffSelect = document.getElementById('tariffSelect');
+            var emailInput = document.getElementById('clientEmail');
+            var noteInput = document.getElementById('clientNote');
+            var form = document.getElementById('geekOrderForm');
+            var statusBox = document.getElementById('orderStatus');
+
+            document.querySelectorAll('.select-tariff-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var chosen = btn.getAttribute('data-tariff');
+                    tariffSelect.value = chosen;
+                    statusBox.textContent = 'Обрано тариф: ' + chosen + '. Введіть електронну пошту та натисніть кнопку заявки.';
+                    document.getElementById('order-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    emailInput.focus();
+                });
+            });
+
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                var tariffVal = tariffSelect.value.trim();
+                var emailVal = emailInput.value.trim();
+                var emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+
+                if (!tariffVal) {
+                    statusBox.textContent = 'Заявку заблоковано: оберіть тариф («Старт» або «Плюс»).';
+                    tariffSelect.focus();
+                    return;
+                }
+
+                if (!emailVal || !emailValid) {
+                    statusBox.textContent = 'Заявку заблоковано: введіть коректну електронну пошту (наприклад, test@example.com).';
+                    emailInput.focus();
+                    return;
+                }
+
+                var noteText = noteInput.value.trim() ? ' Побажання: ' + noteInput.value.trim() + '.' : '';
+                statusBox.textContent = 'Перевірку пройдено (демо-режим, дані не надіслано): обрано «' + tariffVal + '», контакт ' + emailVal + '.' + noteText;
+            });
+        })();
+    </script>
+</body>
+</html>
